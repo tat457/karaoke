@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111a2e"><title>Pitch Studio</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header><div><p class="eyebrow">LOCAL-ONLY VOCAL TRAINER</p><h1>Pitch Studio</h1></div><div id="privacy" class="privacy">● 端末内で処理</div></header>
+  <section id="emptyState" class="card empty"><h2>曲を追加して練習を始めよう</h2><p>音源とマイク音声は外部へ送信されません。MP3 / WAV / M4A / AAC / OGG など、ブラウザで再生可能な形式を使えます。</p><label class="primary file"><input id="fileInput" type="file" accept="audio/*,.m4a,.aac,.ogg,.wav,.mp3">音源を選ぶ</label><p class="hint">最大 250 MB・対応可否は実際にデコードして確認します。</p></section>
+  <section id="workspace" hidden>
+    <div class="songbar"><button id="backBtn" class="icon" aria-label="曲一覧へ">‹</button><div><strong id="songTitle">未選択</strong><span id="songArtist"></span></div><button id="editMeta" class="quiet">曲情報</button><button id="deleteSong" class="danger quiet">削除</button></div>
+    <nav class="tabs" aria-label="表示モード"><button class="tab active" data-mode="reference">① お手本</button><button class="tab" data-mode="sing">② 歌唱</button><button class="tab" data-mode="review">③ 振り返り</button></nav>
+    <section class="metrics"><div><span>現在の音</span><b id="noteReadout">—</b></div><div><span>ずれ</span><b id="centReadout">—</b></div><div><span>一致率</span><b id="scoreReadout">—</b></div><div><span>マイク</span><b id="micReadout">停止中</b></div></section>
+    <section class="card chart-card"><div class="chart-head"><div><h2 id="modeTitle">お手本の音程</h2><p id="modeHelp">青いブロックをドラッグして編集できます。端をドラッグすると長さを変えられます。</p></div><div class="legend"><i class="ref"></i>お手本 <i class="voice"></i>歌声</div></div><div id="rollWrap"><canvas id="roll" aria-label="音程グラフ"></canvas><div id="playhead"></div></div><p id="selectionInfo" class="hint">音符を選択すると詳細を表示します。</p><div class="editrow"><button id="addNote" class="quiet">＋ 音符</button><button id="splitNote" class="quiet">分割</button><button id="duplicateNote" class="quiet">複製</button><button id="removeNote" class="quiet">削除</button><button id="undo" class="quiet">↶ 戻す</button><button id="redo" class="quiet">↷ やり直す</button><button id="restore" class="quiet">自動抽出に戻す</button></div></section>
+    <section id="reviewPanel" class="card" hidden><h2>振り返り</h2><div id="phraseList"><p class="hint">歌唱を開始すると、ここに苦手なフレーズが表示されます。</p></div></section>
+    <section class="card controls"><div class="transport"><button id="rewind" class="quiet">↺ 10秒</button><button id="play" class="primary">▶ 再生</button><button id="forward" class="quiet">10秒 ↻</button><button id="mic" class="mic">🎙 マイク開始</button></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置"><div class="controlrow"><label>音量 <input id="volume" type="range" min="0" max="1" step=".01" value="1"></label><label>速度 <select id="rate"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value=".9">0.9×</option><option value="1" selected>1.0×</option><option value="1.1">1.1×</option></select></label><label>ループ <input id="loop" type="checkbox"></label><label>開始 <input id="loopStart" type="number" min="0" step=".1" value="0">秒</label><label>終了 <input id="loopEnd" type="number" min="0" step=".1" value="0">秒</label></div></section>
+  </section>
+  <section id="library" class="library"><div class="library-head"><h2>登録曲</h2><label class="quiet file"><input id="fileInput2" type="file" accept="audio/*,.m4a,.aac,.ogg,.wav,.mp3">＋ 追加</label></div><div id="songList"></div></section>
+</main>
+<dialog id="metaDialog"><form method="dialog"><h2>曲情報</h2><label>曲名<input id="metaTitle" maxlength="100"></label><label>アーティスト<input id="metaArtist" maxlength="100"></label><menu><button value="cancel" class="quiet">キャンセル</button><button id="saveMeta" value="default" class="primary">保存</button></menu></form></dialog>
+<div id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
